@@ -63,9 +63,23 @@ test("endpoint discovery wins over non-advertised console rows", () => {
   ]);
   const ids = catalog.snapshot().map((model) => model.id);
   assert.ok(ids.includes("qwen5-max"));
-  assert.ok(ids.includes("qwen4-max-preview"));
+  assert.ok(ids.includes("qwen3.8-max"));
   assert.ok(!ids.includes("qwen3.6-plus"));
   assert.ok(!ids.includes("qwen-audio-3.0-realtime-plus"));
+});
+
+test("GLM-5.4 is a vision chat model with thinking levels", () => {
+  const catalog = new ModelCatalog();
+  const model = catalog.find("glm-5.4");
+  assert.deepEqual(model.capabilities, ["TG", "VU", "Reasoning"]);
+  assert.deepEqual(model.input, ["text", "image"]);
+  assert.equal(model.contextWindow, 1_048_576);
+  assert.equal(model.maxTokens, 131_072);
+  assert.deepEqual(model.reasoning.efforts, ["low", "medium", "high"]);
+});
+
+test("happywan is filtered out as a video model", () => {
+  assert.equal(isChatModelId("happywan"), false);
 });
 
 test("DeepSeek V4.1 Flash keeps vision while V4 Pro stays text", () => {
