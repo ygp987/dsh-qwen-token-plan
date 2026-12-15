@@ -36,6 +36,12 @@ test("deepseek models only toggle thinking", () => {
   assert.deepEqual(reasoningParamsFor(model("deepseek-v4.1-flash"), "none"), { enable_thinking: false });
 });
 
+test("deepseek-v4.1-flash-1214 toggles thinking like its predecessor", () => {
+  assert.deepEqual(reasoningParamsFor(model("deepseek-v4.1-flash-1214"), "high"), { enable_thinking: true });
+  assert.deepEqual(reasoningParamsFor(model("deepseek-v4.1-flash-1214"), "none"), { enable_thinking: false });
+  assert.deepEqual(reasoningParamsFor(model("deepseek-v4.1-flash-1214"), undefined), { enable_thinking: true });
+});
+
 test("glm-5.3 cannot disable thinking and keeps its budget", () => {
   assert.deepEqual(model("glm-5.3").reasoning.efforts, ["low", "medium", "high"]);
   assert.deepEqual(reasoningParamsFor(model("glm-5.3"), "none"), { enable_thinking: true });

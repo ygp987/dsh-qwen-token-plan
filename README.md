@@ -2,7 +2,7 @@
 
 DeepSeek Harness 的 **千问 AI 平台 Token Plan** 接入插件：把订阅变成可用的模型线路，同时把套餐余量、每日 Token 用量和 Harness 权益做成一个和 [dsh-opencode-go](https://github.com/Duskriver/dsh-opencode-go) 同风格的只读控制台。
 
-支持 DSH `0.2.1-rc.5` 及以上（在 `0.2.3-alpha.2` 上开发与验证）。
+支持 DSH `0.2.1-rc.5` 及以上（在 `0.3.0-rc.2` 上验证）。
 
 ## 界面预览
 

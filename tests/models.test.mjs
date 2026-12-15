@@ -82,6 +82,18 @@ test("happywan is filtered out as a video model", () => {
   assert.equal(isChatModelId("happywan"), false);
 });
 
+test("DeepSeek V4.1 Flash 1214 snapshot is a vision chat model", () => {
+  const catalog = new ModelCatalog();
+  const model = catalog.find("deepseek-v4.1-flash-1214");
+  assert.ok(model);
+  assert.deepEqual(model.capabilities, ["TG", "VU", "Reasoning"]);
+  assert.deepEqual(model.input, ["text", "image"]);
+  assert.equal(model.contextWindow, 1_000_000);
+  assert.equal(model.maxTokens, 393_216);
+  assert.deepEqual(model.reasoning.efforts, ["none", "high"]);
+  assert.equal(model.isNew, true);
+});
+
 test("DeepSeek V4.1 Flash keeps vision while V4 Pro stays text", () => {
   const catalog = new ModelCatalog();
   const flash = catalog.find("deepseek-v4.1-flash");
