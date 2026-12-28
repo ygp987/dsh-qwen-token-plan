@@ -158,6 +158,11 @@ test("console requires a cookie", async () => {
   await assert.rejects(() => client.plan(), /未配置控制台 Cookie/);
 });
 
+test("console plan rejects an empty subscription instead of reporting 100% remaining", async () => {
+  const client = new TokenPlanConsole({ cookie: "c", fetchImpl: fakeGateway({ ...fixture, subscription: {} }) });
+  await assert.rejects(() => client.plan(), /有效套餐数据/);
+});
+
 test("catalog merges console metadata and hides excluded ids", () => {
   const catalog = new ModelCatalog({ excluded: ["glm-5.2"], extraIds: ["my-model"] });
   const before = catalog.snapshot();
