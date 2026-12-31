@@ -20,11 +20,11 @@ import { trustedRequest } from "./lib/guard.js";
 
 export const name = "dsh-qwen-token-plan";
 
-export const inject = ["llm", "timer", "credentials", "webServer"];
+export const inject = ["llm", "std:timer", "credentials", "webServer"];
 
 const DEFAULT_BASE_URL = "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1";
 const ROUTE_PREFIX = "/qwen-token-plan";
-const VERSION = "0.8.0";
+const VERSION = "0.8.1";
 const STATE_TTL_MS = 60_000;
 
 export const Config = z.object({
